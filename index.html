@@ -1,419 +1,267 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NASAX 3.0 | Ultimate Space Explorer</title>
-<meta name="description" content="Explore planets, galaxies, asteroids, exoplanets and space missions with NASAX.">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b28">
+<meta name="description" content="NASAX Universe Explorer — explore planets, galaxies, satellites, astronomy images and public space-science data.">
+<title>NASAX — Universe Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#030711;color:#edf5ff;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#081326ee;border-bottom:1px solid #203653;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:#59c9ff;letter-spacing:4px}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:#c6d7ed;text-decoration:none;font-size:13px}
-nav a:hover{color:#58caff}
-.hero{text-align:center;padding:65px 15px 35px;background:radial-gradient(ellipse at center,#12335b 0%,#030711 70%)}
-.hero h1{font-size:clamp(36px,7vw,70px);margin:10px;background:linear-gradient(90deg,#fff,#57caff,#a48cff);color:transparent;background-clip:text}
-.hero p{color:#a9bdd7;line-height:1.8}
-.tag{font-size:11px;letter-spacing:4px;color:#58caff}
-.wrap{max-width:1150px;margin:auto;padding:25px 15px}
-h2{font-size:27px}
-.sub{color:#9db3cf;line-height:1.7}
-.panel{background:#0a172b;border:1px solid #203b60;border-radius:15px;padding:20px;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#0b1930;border:1px solid #203957;border-radius:13px;padding:19px;min-width:0}
-.card h3{color:#6ccfff}
-.card p{color:#b4c5dc;line-height:1.65;font-size:14px}
-button{background:#12365a;border:1px solid #3477ae;color:white;border-radius:8px;padding:11px 15px;cursor:pointer;margin:4px}
-button:hover{background:#17639a}
-input{background:#061020;color:white;border:1px solid #365476;padding:12px;border-radius:8px;width:100%;margin:7px 0}
-a{color:#67caff}
-#universe{height:410px;width:100%;overflow:hidden;border-radius:12px;background:#020611}
-#universe canvas{display:block}
-#planetInfo{text-align:center}
-#planetInfo h3{font-size:26px;color:#65caff}
-#planetInfo p{color:#bdcce0;line-height:1.7}
-.data{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:420px}
-td,th{padding:12px;border-bottom:1px solid #263d5a;text-align:left;font-size:13px}
-th{color:#68caff}
-.big{font-size:26px;color:#62caff;font-weight:bold}
-#apodImage{width:100%;max-height:390px;object-fit:cover;border-radius:10px}
-#chat{height:190px;overflow:auto;background:#050e1d;padding:12px;border-radius:9px;line-height:1.7}
-#sim{height:240px;background:radial-gradient(circle at 50% 60%,#263f5e,#030711 70%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:85px}
-footer{text-align:center;padding:35px 15px;color:#8097b4;border-top:1px solid #20334d}
-.small{font-size:12px;color:#879db8}
-.badge{display:inline-block;padding:5px 9px;background:#102b47;border-radius:20px;color:#74d4ff;font-size:11px}
+:root{--bg:#04111c;--panel:#0a2030;--panel2:#102b3b;--teal:#23e0cf;--cyan:#64cfff;--text:#eaf8ff;--muted:#9ab2c2;--line:#214457;--gold:#ffc66d;--danger:#ff7d8b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.mono{font-family:Orbitron,sans-serif;letter-spacing:.06em}.muted{color:var(--muted)}.small{font-size:.82rem;line-height:1.55}.eyebrow{color:var(--teal);font:600 .72rem Orbitron,sans-serif;letter-spacing:.2em;text-transform:uppercase}.btn{border:1px solid #2c8190;color:var(--text);background:#0d3443;padding:11px 16px;border-radius:10px;font-weight:700;transition:.2s}.btn:hover{background:#145264;transform:translateY(-1px)}.btn.primary{background:linear-gradient(120deg,#12a99f,#1a789c);border:0;color:#001820}.btn.ghost{background:transparent;border-color:var(--line)}.tag{font-size:.7rem;padding:5px 8px;border-radius:20px;background:#123b47;color:#7ff6e9;border:1px solid #21616b}.topbar{height:64px;position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#04111cdd;backdrop-filter:blur(14px);border-bottom:1px solid #173849}.brand{font:800 1.15rem Orbitron,sans-serif;letter-spacing:.13em;color:#eaffff}.brand span{color:var(--teal)}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn{border:1px solid var(--line);background:#0a2634;color:var(--text);padding:8px 11px;border-radius:9px}.layout{display:flex;padding-top:64px;min-height:100vh}.sidebar{width:220px;flex-shrink:0;position:fixed;top:64px;bottom:0;left:0;overflow:auto;padding:20px 12px;background:#061824;border-right:1px solid #173849;z-index:10}.nav-label{font:600 .65rem Orbitron,sans-serif;color:#66899a;letter-spacing:.17em;padding:14px 11px 7px}.nav-btn{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#b8d1de;text-align:left;margin:2px 0;font-size:.88rem}.nav-btn:hover,.nav-btn.active{background:#103444;color:#76f5e8}.nav-btn .ico{width:21px;text-align:center;font-size:1.05rem}.main{margin-left:220px;width:calc(100% - 220px);padding:26px;max-width:1600px}.view{display:none;animation:fade .35s ease}.view.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:4px 0 22px}.page-head h1{font:700 clamp(1.3rem,3vw,2rem) Orbitron,sans-serif;margin:7px 0}.page-head p{color:var(--muted);margin:0;max-width:700px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#0b2636,#081b29);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0;box-shadow:0 12px 35px #0002}.card h3{margin:0 0 9px;font:600 .92rem Orbitron,sans-serif}.card p{color:var(--muted);line-height:1.55}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}.hero{min-height:calc(100vh - 64px);position:relative;overflow:hidden;border-radius:18px;border:1px solid #1c5364;background:radial-gradient(ellipse at 20% 45%,#0c6570aa,transparent 36%),radial-gradient(ellipse at 78% 35%,#174b7b99,transparent 40%),linear-gradient(125deg,#03101e,#082c3b 48%,#061629);display:flex;align-items:center;padding:clamp(28px,7vw,90px)}.hero:before,.hero:after{content:"";position:absolute;inset:-30%;background-image:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 30% 70%,#b8ffff 50%,transparent 60%),radial-gradient(2px 2px at 75% 30%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 90% 80%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 55% 10%,#fff 50%,transparent 60%);background-size:280px 220px;opacity:.65;animation:drift 70s linear infinite}.hero:after{transform:scale(1.5);opacity:.3;animation-duration:110s}@keyframes drift{to{transform:translate3d(100px,-80px,0)}}.hero-content{position:relative;z-index:2;max-width:700px}.hero h1{font:800 clamp(2.5rem,8vw,5.7rem) Orbitron,sans-serif;line-height:1.03;margin:15px 0;color:#f2ffff;text-shadow:0 0 32px #32e6df55}.hero h1 span{color:var(--teal)}.hero p{max-width:590px;color:#c2dce8;font-size:1.06rem;line-height:1.7}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-orb{position:absolute;width:min(38vw,390px);aspect-ratio:1;border-radius:50%;right:8%;top:50%;transform:translateY(-50%);background:radial-gradient(circle at 30% 25%,#b2fff3,#2eaaa9 17%,#145b79 43%,#07192c 72%);box-shadow:0 0 70px #24d8ce55, inset -28px -20px 60px #020d1c;opacity:.9}.hero-orb:after{content:"";position:absolute;inset:18% -18%;border:1px solid #6fffee77;border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 22px #24d8ce44}.stat-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px}.stat strong{display:block;font:600 1.1rem Orbitron;color:#8af8ec}.stat span{font-size:.72rem;color:#9db9c7}.feature-tile{min-height:145px;cursor:pointer;transition:.2s}.feature-tile:hover{transform:translateY(-3px);border-color:#3aa9ae}.feature-tile .bigico{font-size:1.8rem;margin-bottom:12px}.feature-tile h3{margin-bottom:5px}.feature-tile p{font-size:.8rem;margin:0}.canvas-wrap{height:480px;position:relative;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at center,#0b3046,#020a14 75%)}#solarCanvas{width:100%;height:100%;display:block}.canvas-label{position:absolute;left:15px;top:13px;z-index:2;background:#041722bb;padding:8px 11px;border:1px solid #245164;border-radius:8px;font-size:.75rem;color:#bfeef1}.planet-info{position:absolute;right:14px;bottom:14px;width:min(270px,80%);padding:14px;background:#061b2bea;border:1px solid #276072;border-radius:12px;backdrop-filter:blur(10px)}.planet-info h3{color:var(--teal)}.planet-info p{font-size:.78rem;margin:5px 0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.data-img{width:100%;max-height:340px;object-fit:cover;border-radius:11px;background:#071725}.data-box{background:#061722;border:1px solid #1b4052;border-radius:10px;padding:12px;margin:8px 0}.data-box strong{color:#9df5ed}.data-box p{margin:5px 0;font-size:.84rem}.status{font-size:.76rem;color:var(--muted);margin-top:8px}.status.ok{color:#70e5b5}.status.bad{color:#ff9aa6}.list{display:grid;gap:9px}.list-item{padding:12px;border-radius:10px;background:#071a27;border:1px solid #18394b}.list-item strong{display:block;font-size:.88rem}.list-item span{font-size:.75rem;color:var(--muted)}.link-card{display:block;text-decoration:none;color:var(--text);padding:13px;background:#0b2636;border:1px solid var(--line);border-radius:11px;margin:8px 0}.link-card:hover{border-color:var(--teal)}.link-card small{display:block;color:var(--muted);margin-top:5px}.search-row{display:flex;gap:8px;flex-wrap:wrap}.search-row input{flex:1;min-width:180px;background:#061722;border:1px solid #2b5263;color:white;border-radius:9px;padding:11px}.quiz-option{display:block;width:100%;text-align:left;padding:11px;margin:7px 0;border-radius:9px;background:#0b2636;border:1px solid var(--line);color:var(--text)}.quiz-option:hover{border-color:var(--teal)}.footer{margin:35px 0 10px;padding:18px 0;border-top:1px solid #173849;color:#7894a4;font-size:.75rem;line-height:1.6}.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{width:66px;padding:15px 7px}.nav-label{display:none}.nav-btn{justify-content:center;padding:12px 5px}.nav-btn .txt{display:none}.nav-btn .ico{font-size:1.2rem}.main{margin-left:66px;width:calc(100% - 66px);padding:18px}.hero-orb{right:-10%;opacity:.35;width:55vw}.span-3{grid-column:span 6}.span-4{grid-column:span 6}.span-5,.span-7,.span-8{grid-column:span 12}}
+@media(max-width:560px){.topbar{padding:0 12px}.main{padding:12px}.grid{gap:10px}.span-6,.span-3,.span-4{grid-column:span 12}.hero{min-height:calc(100vh - 90px);padding:24px}.hero h1{font-size:2.6rem}.hero p{font-size:.92rem}.hero-orb{width:75vw;right:-28%;top:68%}.canvas-wrap{height:380px}.top-actions .wide{display:none}.page-head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">NASAX</div>
-<nav>
-<a href="#solar">3D Universe</a>
-<a href="#data">Live Data</a>
-<a href="#missions">Missions</a>
-<a href="#simulator">Simulator</a>
-<a href="#assistant">AI Assistant</a>
-</nav>
+<header class="topbar">
+  <div class="brand">NASA<span>X</span></div>
+  <div class="top-actions"><span class="tag wide">UNIVERSE EXPLORER</span><button class="icon-btn" onclick="showView('home')">⌂ <span class="wide">Home</span></button><button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="Ambient sound">♫</button></div>
 </header>
-
-<section class="hero">
-<div class="tag">INDEPENDENT SPACE EXPLORATION</div>
-<h1>Explore Beyond Earth</h1>
-<p>Discover planets, galaxies, asteroids and the mysteries of our universe.</p>
-<span class="badge">NASAX 3.0 — ULTIMATE EXPLORER</span>
+<div class="layout">
+<aside class="sidebar">
+  <div class="nav-label">EXPLORE</div>
+  <button class="nav-btn active" data-view="home"><span class="ico">🌌</span><span class="txt">Universe Home</span></button>
+  <button class="nav-btn" data-view="solar"><span class="ico">🪐</span><span class="txt">Solar System</span></button>
+  <button class="nav-btn" data-view="galaxies"><span class="ico">🌠</span><span class="txt">Galaxy Explorer</span></button>
+  <button class="nav-btn" data-view="apod"><span class="ico">🖼️</span><span class="txt">Astronomy Picture</span></button>
+  <button class="nav-btn" data-view="satellites"><span class="ico">🛰️</span><span class="txt">Satellite Tracker</span></button>
+  <button class="nav-btn" data-view="telescopes"><span class="ico">🔭</span><span class="txt">Telescope Observatory</span></button>
+  <div class="nav-label">DISCOVER</div>
+  <button class="nav-btn" data-view="asteroids"><span class="ico">☄️</span><span class="txt">Asteroid Watch</span></button>
+  <button class="nav-btn" data-view="exoplanets"><span class="ico">🪐</span><span class="txt">Exoplanets</span></button>
+  <button class="nav-btn" data-view="earth"><span class="ico">🌍</span><span class="txt">Earth Observatory</span></button>
+  <button class="nav-btn" data-view="mars"><span class="ico">🔴</span><span class="txt">Mars Explorer</span></button>
+  <button class="nav-btn" data-view="weather"><span class="ico">☀️</span><span class="txt">Space Weather</span></button>
+  <button class="nav-btn" data-view="missions"><span class="ico">🚀</span><span class="txt">Missions</span></button>
+  <button class="nav-btn" data-view="news"><span class="ico">📰</span><span class="txt">Space News</span></button>
+  <div class="nav-label">LEARN</div>
+  <button class="nav-btn" data-view="simulator"><span class="ico">🎮</span><span class="txt">Planet Simulator</span></button>
+  <button class="nav-btn" data-view="quiz"><span class="ico">🧠</span><span class="txt">Space Quiz</span></button>
+  <button class="nav-btn" data-view="assistant"><span class="ico">🤖</span><span class="txt">Space Assistant</span></button>
+</aside>
+<main class="main">
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="hero-orb"></div>
+    <div class="hero-content">
+      <div class="eyebrow">A new window into the cosmos</div>
+      <h1>EXPLORE<br>THE <span>INFINITE.</span></h1>
+      <p>Travel across our solar system, discover distant galaxies, follow satellites and explore real astronomy observations — all from one universe explorer.</p>
+      <div class="hero-actions"><button class="btn primary" onclick="showView('solar')">ENTER UNIVERSE&nbsp; ↗</button><button class="btn ghost" onclick="showView('apod')">Today's space image</button></div>
+      <div class="stat-row"><div class="stat"><strong>8</strong><span>PLANETS</span></div><div class="stat"><strong>∞</strong><span>TO EXPLORE</span></div><div class="stat"><strong>LIVE*</strong><span>PUBLIC DATA</span></div></div>
+    </div>
+  </div>
+  <div style="margin:28px 0 14px"><div class="eyebrow">Mission dashboard</div><h2 class="mono">Choose your destination</h2></div>
+  <div class="grid">
+    <div class="card feature-tile span-4" onclick="showView('solar')"><div class="bigico">🪐</div><h3>3D Solar System</h3><p>Explore the Sun and planets in an interactive model.</p></div>
+    <div class="card feature-tile span-4" onclick="showView('satellites')"><div class="bigico">🛰️</div><h3>Satellite Tracker</h3><p>Track the ISS using public orbital elements when available.</p></div>
+    <div class="card feature-tile span-4" onclick="showView('telescopes')"><div class="bigico">🔭</div><h3>Telescope Observatory</h3><p>Find public telescope projects and observation services.</p></div>
+    <div class="card feature-tile span-4" onclick="showView('galaxies')"><div class="bigico">🌌</div><h3>Deep Space</h3><p>Discover galaxies, nebulae and star-forming regions.</p></div>
+    <div class="card feature-tile span-4" onclick="showView('asteroids')"><div class="bigico">☄️</div><h3>Asteroid Watch</h3><p>Explore NASA's near-Earth object data feed.</p></div>
+    <div class="card feature-tile span-4" onclick="showView('earth')"><div class="bigico">🌍</div><h3>Earth Observatory</h3><p>Open real satellite imagery and Earth science data.</p></div>
+  </div>
+  <div class="footer">*Live/public data availability depends on the source service and internet access. NASAX is an independent educational project and is not affiliated with or endorsed by NASA.</div>
 </section>
 
-<main class="wrap">
-<section id="solar">
-<h2>🪐 3D Solar System</h2>
-<p class="sub">Select a planet to explore. Drag the scene to rotate the view.</p>
-<div id="universe"></div>
-<div style="text-align:center;margin:12px">
-<button onclick="toggleMotion()">Pause / Play</button>
-<button onclick="resetView()">Reset View</button>
-</div>
-<div class="panel" id="planetInfo">
-<h3>Earth</h3>
-<p>Our home planet. Earth has liquid water and supports known life.</p>
-</div>
-<div class="grid" id="planetButtons"></div>
+<section class="view" id="view-solar">
+  <div class="page-head"><div><div class="eyebrow">Interactive model</div><h1>Solar System Explorer</h1><p>Select a planet to learn about it. The visual model is illustrative and not to scale.</p></div><span class="tag">3D MODEL</span></div>
+  <div class="card"><div class="toolbar"><button class="btn" onclick="solarPaused=!solarPaused">Ⅱ / ▶ Pause</button><button class="btn" onclick="resetSolar()">Reset view</button><span class="status">Drag to rotate · Scroll to zoom · Tap a planet</span></div><div class="canvas-wrap"><div class="canvas-label">NASAX • SOLAR SYSTEM SIMULATION</div><canvas id="solarCanvas"></canvas><div class="planet-info" id="planetInfo"><h3>Earth</h3><p>Our home planet. The only world currently known to support life.</p><p class="muted">Select a planet to explore.</p></div></div></div>
+  <div class="toolbar" id="planetButtons"></div>
+  <div class="card"><h3>Model note</h3><p class="small">Planet sizes, distances and orbital speeds are simplified to make the system easy to explore. This is not a live spacecraft view or a precise navigation tool.</p></div>
 </section>
 
-<section id="data">
-<h2>🌌 Live Universe Data</h2>
-<p class="sub">Data is retrieved from public astronomy services when available.</p>
-<div class="grid">
-<div class="card">
-<h3>☄️ Near-Earth Asteroids</h3>
-<div class="big" id="asteroidCount">Loading...</div>
-<p>Objects in NASA's near-Earth object feed for the available date range.</p>
-<button onclick="loadAsteroids()">Refresh asteroid data</button>
-</div>
-<div class="card">
-<h3>🪐 Exoplanet Discovery</h3>
-<div class="big">5,000+</div>
-<p>Thousands of planets have been confirmed outside our solar system. Explore the catalog.</p>
-<a href="https://science.nasa.gov/exoplanets/" target="_blank">Explore exoplanets ↗</a>
-</div>
-<div class="card">
-<h3>☀️ Solar Activity</h3>
-<div class="big" id="solarStatus">Public data</div>
-<p>Learn about solar flares, coronal mass ejections and space weather.</p>
-<a href="https://www.swpc.noaa.gov/" target="_blank">NOAA Space Weather ↗</a>
-</div>
-</div>
-<div class="panel">
-<h3>Asteroid Feed</h3>
-<div class="data">
-<table>
-<thead><tr><th>Asteroid</th><th>Close approach date</th><th>Estimated diameter</th><th>Potentially hazardous</th></tr></thead>
-<tbody id="asteroidRows"><tr><td colspan="4">Loading asteroid data...</td></tr></tbody>
-</table>
-</div>
-<p class="small">This is informational tracking, not a prediction of impact. NASA/JPL data may be delayed or temporarily unavailable.</p>
-</div>
-<div class="panel">
-<h3>📸 Astronomy Picture of the Day</h3>
-<img id="apodImage" alt="NASA astronomy picture" style="display:none">
-<h3 id="apodTitle">Loading astronomy picture...</h3>
-<p id="apodText" class="sub">Connecting to public astronomy data...</p>
-<a id="apodLink" target="_blank"></a>
-</div>
+<section class="view" id="view-galaxies">
+  <div class="page-head"><div><div class="eyebrow">Deep space</div><h1>Galaxy Explorer</h1><p>Browse real astronomical images and discover famous deep-space objects.</p></div></div>
+  <div class="grid">
+    <div class="card span-6"><img class="data-img" src="https://images-assets.nasa.gov/image/PIA17011/PIA17011~orig.jpg" alt="Andromeda galaxy" onerror="this.style.display='none'"><h3>Andromeda Galaxy</h3><p>Our large spiral-galaxy neighbor. It is millions of light-years away.</p><a class="link-card" target="_blank" rel="noopener" href="https://science.nasa.gov/universe/galaxies/">Explore galaxies at NASA ↗</a></div>
+    <div class="card span-6"><img class="data-img" src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001861/GSFC_20171208_Archive_e001861~orig.jpg" alt="Nebula in space" onerror="this.style.display='none'"><h3>Nebulae</h3><p>Vast clouds of gas and dust where stars can form and evolve.</p><a class="link-card" target="_blank" rel="noopener" href="https://esahubble.org/images/">Explore Hubble images ↗</a></div>
+    <div class="card span-12"><h3>Search NASA's image collection</h3><div class="search-row"><input id="imageSearch" placeholder="Try: Crab Nebula, Jupiter, black hole"><button class="btn primary" onclick="searchSpaceImages()">Search</button></div><div id="imageResults" class="grid" style="margin-top:12px"></div></div>
+  </div>
 </section>
 
-<section id="galaxies">
-<h2>✨ Galaxy Explorer</h2>
-<div class="grid">
-<div class="card"><h3>Milky Way</h3><p>Our home galaxy, containing billions of stars.</p><a href="https://science.nasa.gov/universe/galaxies/" target="_blank">Explore ↗</a></div>
-<div class="card"><h3>Andromeda</h3><p>A large neighboring galaxy approaching the Milky Way.</p><a href="https://science.nasa.gov/universe/galaxies/" target="_blank">Explore ↗</a></div>
-<div class="card"><h3>Whirlpool Galaxy</h3><p>A famous spiral galaxy with beautiful arms.</p><a href="https://science.nasa.gov/universe/galaxies/" target="_blank">Explore ↗</a></div>
-<div class="card"><h3>James Webb Discoveries</h3><p>See distant galaxies and early-universe observations.</p><a href="https://webbtelescope.org/" target="_blank">Explore Webb ↗</a></div>
-</div>
+<section class="view" id="view-apod">
+  <div class="page-head"><div><div class="eyebrow">Daily astronomy</div><h1>Astronomy Picture of the Day</h1><p>NASA's astronomy image and explanation service, when the public API is available.</p></div><button class="btn" onclick="loadApod()">Refresh</button></div>
+  <div class="card" id="apodBox"><p class="muted">Loading today's astronomy picture…</p></div>
 </section>
 
-<section id="missions">
-<h2>🚀 Mission Control</h2>
-<div class="grid">
-<div class="card"><h3>NASA Missions</h3><p>Explore active and historical NASA missions.</p><a href="https://science.nasa.gov/missions/" target="_blank">Mission directory ↗</a></div>
-<div class="card"><h3>Artemis</h3><p>Follow NASA's human lunar exploration program.</p><a href="https://www.nasa.gov/artemis/" target="_blank">Artemis ↗</a></div>
-<div class="card"><h3>Mars Exploration</h3><p>Learn about robotic exploration of the Red Planet.</p><a href="https://mars.nasa.gov/" target="_blank">Mars missions ↗</a></div>
-<div class="card"><h3>NASA Eyes</h3><p>Explore interactive spacecraft and solar system visualizations.</p><a href="https://eyes.nasa.gov/" target="_blank">Launch NASA Eyes ↗</a></div>
-</div>
+<section class="view" id="view-satellites">
+  <div class="page-head"><div><div class="eyebrow">Orbital data</div><h1>Satellite Tracker</h1><p>Try tracking the International Space Station with publicly published orbital elements.</p></div><span class="tag">PUBLIC TLE DATA</span></div>
+  <div class="grid">
+    <div class="card span-7"><h3>ISS tracking status</h3><div id="satStatus" class="data-box">Waiting for public orbital data…</div><div class="toolbar"><button class="btn primary" onclick="loadISS()">Get latest orbital data</button><a class="btn" target="_blank" rel="noopener" href="https://www.n2yo.com/?s=25544">Open satellite map ↗</a></div><p class="small muted">The position calculation uses the latest TLE received by this browser and your device clock. It is an estimate, not a precision navigation service.</p></div>
+    <div class="card span-5"><h3>More satellite resources</h3><a class="link-card" href="https://www.heavens-above.com/" target="_blank" rel="noopener">Heavens-Above<small>Satellite passes and sky visibility</small></a><a class="link-card" href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak<small>Public orbital element data</small></a><a class="link-card" href="https://www.esa.int/Space_Safety/Space_Debris" target="_blank" rel="noopener">ESA Space Safety<small>Space debris information</small></a></div>
+  </div>
 </section>
 
-<section id="telescope">
-<h2>🔭 Telescope Explorer</h2>
-<div class="grid">
-<div class="card"><h3>MicroObservatory</h3><p>Explore educational remote telescope observations.</p><a href="https://mo-www.cfa.harvard.edu/MicroObservatory/" target="_blank">Visit ↗</a></div>
-<div class="card"><h3>Virtual Telescope Project</h3><p>Find online astronomical observing events.</p><a href="https://www.virtualtelescope.eu/" target="_blank">Visit ↗</a></div>
-<div class="card"><h3>Skywatching</h3><p>Learn what can be seen in the night sky.</p><a href="https://science.nasa.gov/skywatching/" target="_blank">Visit ↗</a></div>
-</div>
-<p class="small">These are independent public services. Telescope availability and observation requests depend on each provider.</p>
+<section class="view" id="view-telescopes">
+  <div class="page-head"><div><div class="eyebrow">Observe the sky</div><h1>Telescope Observatory</h1><p>Discover real telescope images and services. Some projects offer remote observing requests; access, scheduling and fees vary.</p></div><span class="tag">REAL OBSERVATORIES</span></div>
+  <div class="grid">
+    <div class="card span-6"><div class="bigico">🔭</div><h3>MicroObservatory</h3><p>Educational robotic telescope network with astronomy activities and image requests, subject to current program availability.</p><a class="btn primary" target="_blank" rel="noopener" href="https://mo-www.cfa.harvard.edu/MicroObservatory/">Visit MicroObservatory ↗</a></div>
+    <div class="card span-6"><div class="bigico">🌌</div><h3>Las Cumbres Observatory</h3><p>Global telescope network used by researchers and education programs. Access depends on program and eligibility.</p><a class="btn primary" target="_blank" rel="noopener" href="https://lco.global/">Visit LCO ↗</a></div>
+    <div class="card span-6"><div class="bigico">🛰️</div><h3>NASA Eyes</h3><p>Explore missions and spacecraft through interactive visualizations. This is a visualization tool, not a spacecraft steering console.</p><a class="btn" target="_blank" rel="noopener" href="https://eyes.nasa.gov/">Open NASA Eyes ↗</a></div>
+    <div class="card span-6"><div class="bigico">🔭</div><h3>Virtual Telescope Project</h3><p>Online astronomical observing and public event streams when scheduled.</p><a class="btn" target="_blank" rel="noopener" href="https://www.virtualtelescope.eu/">Visit project ↗</a></div>
+    <div class="card span-12"><h3>Important access note</h3><p class="small">NASAX cannot take control of arbitrary telescopes or satellites. The links above open independent services; follow their own account, safety, scheduling and access rules. NASAX does not receive a private telescope camera feed unless a service explicitly provides one.</p></div>
+  </div>
 </section>
 
-<section id="simulator">
-<h2>🚀 Planet Landing Simulator</h2>
-<p class="sub">A simple educational simulation — not a real spacecraft control system.</p>
-<div class="panel">
-<select id="destination" onchange="changeDestination()" style="padding:12px;background:#071528;color:white;border-radius:8px">
-<option value="🌕">Moon</option>
-<option value="🔴">Mars</option>
-<option value="🟠">Jupiter</option>
-</select>
-<div id="sim">🌕</div>
-<div style="text-align:center">
-<p id="simText">Ready for a simulated lunar landing?</p>
-<button onclick="landing()">Begin simulated landing</button>
-</div>
-</div>
+<section class="view" id="view-asteroids">
+  <div class="page-head"><div><div class="eyebrow">Near-Earth objects</div><h1>Asteroid Watch</h1><p>Check NASA's public Near-Earth Object feed for upcoming close approaches.</p></div><button class="btn" onclick="loadAsteroids()">Refresh data</button></div>
+  <div class="card"><div id="asteroidStatus" class="status">Loading asteroid data…</div><div id="asteroidList" class="list"></div></div>
 </section>
 
-<section id="assistant">
-<h2>🤖 NASAX Space Assistant</h2>
-<p class="sub">Ask basic questions about astronomy. This built-in assistant uses a small offline knowledge base; it is not a connected generative AI service.</p>
-<div class="panel">
-<div id="chat">NASAX: Welcome, explorer! Ask me about planets, the Sun, galaxies, Mars or black holes.</div>
-<input id="question" placeholder="Ask something about space..." onkeydown="if(event.key==='Enter')askSpace()">
-<button onclick="askSpace()">Ask NASAX</button>
-</div>
+<section class="view" id="view-exoplanets">
+  <div class="page-head"><div><div class="eyebrow">Worlds beyond our Sun</div><h1>Exoplanet Explorer</h1><p>Discover confirmed planets outside our solar system using public scientific catalogues.</p></div></div>
+  <div class="grid">
+    <div class="card span-6"><h3>NASA Exoplanet Archive</h3><p>Search confirmed planets, host stars, discovery methods and scientific parameters.</p><a class="btn primary" href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">Open Exoplanet Archive ↗</a></div>
+    <div class="card span-6"><h3>Exoplanet catalog</h3><p>Explore NASA's overview and learn how scientists detect distant worlds.</p><a class="btn" href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">Explore exoplanets ↗</a></div>
+    <div class="card span-12"><h3>Try a discovery search</h3><div class="search-row"><input id="exoSearch" placeholder="Search: TRAPPIST-1, Kepler-186f, 51 Pegasi"><button class="btn" onclick="searchExoplanet()">Search web catalogue</button></div><div id="exoResult" class="status"></div></div>
+  </div>
 </section>
 
-<section id="news">
-<h2>📰 Space News & Discoveries</h2>
-<div class="grid">
-<div class="card"><h3>NASA News</h3><p>Official NASA news and mission updates.</p><a href="https://www.nasa.gov/news/" target="_blank">Read news ↗</a></div>
-<div class="card"><h3>ESA News</h3><p>European space exploration and science.</p><a href="https://www.esa.int/Newsroom" target="_blank">Read news ↗</a></div>
-<div class="card"><h3>Spaceflight Now</h3><p>Independent spaceflight reporting.</p><a href="https://spaceflightnow.com/" target="_blank">Read news ↗</a></div>
-</div>
+<section class="view" id="view-earth">
+  <div class="page-head"><div><div class="eyebrow">Our home world</div><h1>Earth Observatory</h1><p>Open real Earth-observation imagery and environmental datasets.</p></div></div>
+  <div class="grid">
+    <div class="card span-6"><h3>NASA Worldview</h3><p>Browse satellite imagery of Earth, including clouds, fires, storms and environmental events. Image layers and update times vary.</p><a class="btn primary" href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">Open Earth Worldview ↗</a></div>
+    <div class="card span-6"><h3>Earth Observatory</h3><p>Read science stories and see imagery of changes across our planet.</p><a class="btn" href="https://earthobservatory.nasa.gov/" target="_blank" rel="noopener">Explore Earth ↗</a></div>
+    <div class="card span-12"><h3>Live Earth view</h3><p>For an external live camera view, availability depends on the provider's current stream.</p><a class="link-card" href="https://www.earthcam.com/" target="_blank" rel="noopener">EarthCam public webcams ↗<small>Independent webcam network; not satellite imagery.</small></a></div>
+  </div>
 </section>
 
-<section id="quiz">
-<h2>🧠 Universe Quiz</h2>
-<div class="panel">
-<h3 id="quizQuestion">Which planet is the largest in our solar system?</h3>
-<div id="quizOptions"></div>
-<p id="quizResult"></p>
-<p>Score: <span id="score">0</span></p>
-<button onclick="nextQuestion()">Next question</button>
-</div>
+<section class="view" id="view-mars">
+  <div class="page-head"><div><div class="eyebrow">The red planet</div><h1>Mars Explorer</h1><p>Explore rover missions, maps and real images returned by public archives.</p></div></div>
+  <div class="grid">
+    <div class="card span-6"><img class="data-img" src="https://images-assets.nasa.gov/image/PIA263 mp/PIA263mp~orig.jpg" alt="Mars rover" onerror="this.style.display='none'"><h3>Mars rover missions</h3><p>Learn about Curiosity, Perseverance and earlier robotic explorers.</p><a class="btn" href="https://science.nasa.gov/mars/" target="_blank" rel="noopener">Mars at NASA ↗</a></div>
+    <div class="card span-6"><h3>Explore Mars maps</h3><p>View terrain, landing sites and orbital imagery through public mission tools.</p><a class="link-card" href="https://mars.nasa.gov/maps/" target="_blank" rel="noopener">NASA Mars maps ↗</a><a class="link-card" href="https://trek.nasa.gov/mars/" target="_blank" rel="noopener">Mars Trek ↗</a></div>
+  </div>
 </section>
 
-<section id="map">
-<h2>🗺️ Space Map</h2>
-<p class="sub">Explore real astronomical maps and sky visualizations.</p>
-<div class="grid">
-<div class="card"><h3>WorldWide Telescope</h3><p>Explore astronomical imagery across the sky.</p><a href="https://worldwidetelescope.org/webclient/" target="_blank">Open sky map ↗</a></div>
-<div class="card"><h3>NASA Solar System</h3><p>Discover planets, moons and other solar system objects.</p><a href="https://science.nasa.gov/solar-system/" target="_blank">Explore map ↗</a></div>
-<div class="card"><h3>JPL Small-Body Database</h3><p>Look up information about known small bodies.</p><a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html" target="_blank">Open database ↗</a></div>
-</div>
+<section class="view" id="view-weather">
+  <div class="page-head"><div><div class="eyebrow">Sun and space environment</div><h1>Space Weather</h1><p>Monitor public solar and geomagnetic conditions from official space-weather services.</p></div></div>
+  <div class="grid">
+    <div class="card span-6"><h3>NOAA Space Weather Prediction Center</h3><p>Official forecasts, alerts and current space-weather products.</p><a class="btn primary" href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">Open NOAA SWPC ↗</a></div>
+    <div class="card span-6"><h3>NASA Solar Dynamics Observatory</h3><p>Explore solar images and observations from NASA's solar observatory.</p><a class="btn" href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noopener">Explore solar data ↗</a></div>
+    <div class="card span-12"><h3>Why space weather matters</h3><p>Solar flares and coronal mass ejections can affect radio communication, navigation, satellites and power systems. Use official alerts for current conditions.</p></div>
+  </div>
 </section>
+
+<section class="view" id="view-missions">
+  <div class="page-head"><div><div class="eyebrow">Humanity's journey</div><h1>Mission Control</h1><p>Explore real space missions from agencies and scientific organizations.</p></div></div>
+  <div class="grid">
+    <div class="card span-4"><h3>Artemis</h3><p>NASA's program for human exploration of the Moon.</p><a class="link-card" href="https://www.nasa.gov/humans-in-space/artemis/" target="_blank" rel="noopener">Mission details ↗</a></div>
+    <div class="card span-4"><h3>James Webb</h3><p>Space telescope studying the early universe, galaxies and exoplanets.</p><a class="link-card" href="https://webb.nasa.gov/" target="_blank" rel="noopener">JWST ↗</a></div>
+    <div class="card span-4"><h3>Europa Clipper</h3><p>Mission investigating Jupiter's moon Europa.</p><a class="link-card" href="https://europa.nasa.gov/" target="_blank" rel="noopener">Mission details ↗</a></div>
+    <div class="card span-4"><h3>Voyager</h3><p>Historic spacecraft exploring the outer heliosphere and beyond.</p><a class="link-card" href="https://science.nasa.gov/mission/voyager/" target="_blank" rel="noopener">Mission details ↗</a></div>
+    <div class="card span-4"><h3>Parker Solar Probe</h3><p>Studies the Sun from closer than any previous spacecraft.</p><a class="link-card" href="https://science.nasa.gov/mission/parker-solar-probe/" target="_blank" rel="noopener">Mission details ↗</a></div>
+    <div class="card span-4"><h3>ESA missions</h3><p>Explore missions from the European Space Agency.</p><a class="link-card" href="https://www.esa.int/Science_Exploration/Space_Science" target="_blank" rel="noopener">ESA science ↗</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-news">
+  <div class="page-head"><div><div class="eyebrow">Discoveries and updates</div><h1>Space News</h1><p>Visit trusted official science and mission news sources.</p></div></div>
+  <div class="grid">
+    <div class="card span-4"><h3>NASA News</h3><p>Agency announcements, mission updates and science stories.</p><a class="btn" href="https://www.nasa.gov/news/" target="_blank" rel="noopener">Read NASA news ↗</a></div>
+    <div class="card span-4"><h3>ESA News</h3><p>European space science and mission updates.</p><a class="btn" href="https://www.esa.int/Newsroom" target="_blank" rel="noopener">Read ESA news ↗</a></div>
+    <div class="card span-4"><h3>Space.com</h3><p>Independent space and astronomy reporting.</p><a class="btn" href="https://www.space.com/" target="_blank" rel="noopener">Read Space.com ↗</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-simulator">
+  <div class="page-head"><div><div class="eyebrow">Learning simulation</div><h1>Planet Landing Simulator</h1><p>A simple educational scenario. It is not a real spacecraft simulator or flight-control system.</p></div></div>
+  <div class="grid">
+    <div class="card span-6"><h3>Choose a destination</h3><div class="toolbar"><button class="btn" onclick="setLanding('Moon')">Moon</button><button class="btn" onclick="setLanding('Mars')">Mars</button><button class="btn" onclick="setLanding('Europa')">Europa</button></div><div id="landingScene" style="height:210px;border-radius:12px;background:radial-gradient(circle at 50% 65%,#a86b4c,#311e2c 55%,#06111d 75%);display:grid;place-items:center;font:700 1.5rem Orbitron">MARS</div></div>
+    <div class="card span-6"><h3>Mission checklist</h3><div id="landingText" class="data-box">Destination: Mars. Review the landing environment, then start the learning scenario.</div><button class="btn primary" onclick="runLanding()">Start simulation</button><div id="landingStatus" class="status"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-quiz">
+  <div class="page-head"><div><div class="eyebrow">Test your knowledge</div><h1>Space Quiz</h1><p>Answer short questions and track your score on this device.</p></div></div>
+  <div class="card"><div class="tag" id="quizProgress">QUESTION 1</div><h2 id="quizQuestion" style="font-family:Orbitron;margin-top:18px">Loading quiz…</h2><div id="quizOptions"></div><div id="quizFeedback" class="status"></div><div class="toolbar"><button class="btn primary" id="nextQuiz" onclick="nextQuestion()" disabled>Next question →</button><span class="muted small" id="quizScore">Score: 0</span></div></div>
+</section>
+
+<section class="view" id="view-assistant">
+  <div class="page-head"><div><div class="eyebrow">Knowledge guide</div><h1>NASAX Space Assistant</h1><p>Ask a basic astronomy question. This is a small built-in knowledge guide, not a live AI service.</p></div></div>
+  <div class="card"><div class="search-row"><input id="askInput" placeholder="Example: What is a black hole?"><button class="btn primary" onclick="askAssistant()">Ask</button></div><div id="assistantAnswer" class="data-box" style="margin-top:15px">Hello explorer! Ask me about planets, stars, galaxies, black holes or satellites.</div><div class="toolbar"><button class="btn ghost" onclick="askExample('What is a black hole?')">Black hole</button><button class="btn ghost" onclick="askExample('How do stars form?')">Star formation</button><button class="btn ghost" onclick="askExample('What is an exoplanet?')">Exoplanets</button></div></div>
+</section>
+<div class="footer">NASAX is an independent educational space-exploration website. It is not affiliated with, sponsored by, or endorsed by NASA, ESA, NOAA or any telescope provider. External services and public APIs have their own terms, availability and data update schedules. Scientific visualizations in this website are simplified educational models.</div>
 </main>
+</div>
 
-<footer>
-<div class="logo">NASAX</div>
-<p>Explore Beyond Earth.</p>
-<p>Independent educational space exploration project.</p>
-<p class="small">NASAX is not affiliated with, endorsed by, or operated by NASA. Simulations are illustrative. External data and services belong to their respective providers.</p>
-</footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<script src="https://unpkg.com/satellite.js@5.0.0/dist/satellite.min.js"></script>
 <script>
-const planets=[
-{name:"Mercury",size:.4,d:5,color:0xaaa59c,info:"The smallest planet and closest to the Sun."},
-{name:"Venus",size:.7,d:8,color:0xe8bd78,info:"A hot planet with a thick atmosphere."},
-{name:"Earth",size:.8,d:11,color:0x2789e8,info:"Our home planet, with liquid surface water and known life."},
-{name:"Mars",size:.55,d:14,color:0xd75b35,info:"A cold desert world with giant volcanoes."},
-{name:"Jupiter",size:1.8,d:19,color:0xc99b6a,info:"The largest planet in our solar system."},
-{name:"Saturn",size:1.5,d:25,color:0xe4cc91,info:"A gas giant famous for its rings."},
-{name:"Uranus",size:1.05,d:31,color:0x8bd9df,info:"An ice giant that rotates on its side."},
-{name:"Neptune",size:1,d:37,color:0x315de2,info:"A distant ice giant with very powerful winds."}
+const views=[...document.querySelectorAll('.view')], nav=[...document.querySelectorAll('.nav-btn')];
+function showView(name){views.forEach(v=>v.classList.toggle('active',v.id==='view-'+name));nav.forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='apod'&&!apodLoaded)loadApod();if(name==='asteroids'&&!asteroidsLoaded)loadAsteroids();if(name==='solar')setTimeout(initSolar,80);if(name==='satellites'&&!satLoaded)loadISS()}
+nav.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+const planetData=[
+{name:'Mercury',color:0x9a9186,size:.38,dist:4,speed:.025,desc:'The smallest planet and the closest planet to the Sun. Its surface has many impact craters.'},
+{name:'Venus',color:0xe6b36c,size:.62,dist:5.4,speed:.018,desc:'A rocky world with a very thick atmosphere and extremely high surface temperatures.'},
+{name:'Earth',color:0x258cce,size:.66,dist:7,speed:.014,desc:'Our home planet. Liquid water is stable at the surface and life is known to exist here.'},
+{name:'Mars',color:0xc65c3c,size:.5,dist:8.7,speed:.011,desc:'A cold desert world with ancient river features and robotic explorers on its surface.'},
+{name:'Jupiter',color:0xd5a477,size:1.35,dist:11.3,speed:.007,desc:'The largest planet, a gas giant with powerful storms including the Great Red Spot.'},
+{name:'Saturn',color:0xd9c18c,size:1.12,dist:14.2,speed:.005,desc:'A gas giant famous for its extensive rings made mostly of ice and rocky particles.'},
+{name:'Uranus',color:0x8ad9d8,size:.83,dist:17,speed:.0035,desc:'An ice giant that rotates with an extreme tilt, giving it unusual seasons.'},
+{name:'Neptune',color:0x3c70d7,size:.8,dist:19.5,speed:.0025,desc:'A distant ice giant with very fast winds and a deep blue appearance.'}
 ];
+let solarRenderer,solarScene,solarCamera,solarObjects=[],solarFrame=0,solarPaused=false,solarReady=false,dragging=false,lastX=0,lastY=0,rotX=.25,rotY=0,solarCanvas;
+function initSolar(){
+ if(solarReady||!window.THREE)return;
+ solarCanvas=document.getElementById('solarCanvas');if(!solarCanvas||!solarCanvas.getBoundingClientRect().width)return;
+ const w=solarCanvas.clientWidth,h=solarCanvas.clientHeight;
+ solarRenderer=new THREE.WebGLRenderer({canvas:solarCanvas,antialias:true,alpha:true});solarRenderer.setPixelRatio(Math.min(devicePixelRatio,2));solarRenderer.setSize(w,h,false);
+ solarScene=new THREE.Scene();solarCamera=new THREE.PerspectiveCamera(45,w/h,.1,200);solarCamera.position.set(0,16,32);
+ solarScene.add(new THREE.AmbientLight(0xffffff,.75));const light=new THREE.PointLight(0xffffff,2.4,100);solarScene.add(light);
+ const sun=new THREE.Mesh(new THREE.SphereGeometry(1.6,32,32),new THREE.MeshBasicMaterial({color:0xffc65c}));solarScene.add(sun);
+ const glow=new THREE.Mesh(new THREE.SphereGeometry(2.05,24,24),new THREE.MeshBasicMaterial({color:0xff9d35,transparent:true,opacity:.13}));solarScene.add(glow);
+ planetData.forEach((p,i)=>{const mesh=new THREE.Mesh(new THREE.SphereGeometry(p.size,24,24),new THREE.MeshStandardMaterial({color:p.color,roughness:.9}));mesh.userData={...p,angle:i*.7};solarScene.add(mesh);solarObjects.push(mesh);
+ const orbit=new THREE.Mesh(new THREE.RingGeometry(p.dist-.012,p.dist+.012,100),new THREE.MeshBasicMaterial({color:0x477080,side:THREE.DoubleSide,transparent:true,opacity:.35}));orbit.rotation.x=Math.PI/2;solarScene.add(orbit);
+ if(p.name==='Saturn'){const ring=new THREE.Mesh(new THREE.RingGeometry(p.size*1.35,p.size*2.05,48),new THREE.MeshBasicMaterial({color:0xcab78e,side:THREE.DoubleSide,transparent:true,opacity:.7}));ring.rotation.x=Math.PI/2.35;mesh.add(ring)}
+ });
+ const starsGeo=new THREE.BufferGeometry(),pts=[];for(let i=0;i<1300;i++)pts.push((Math.random()-.5)*100,(Math.random()-.5)*70,(Math.random()-.5)*100);starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));solarScene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0x9bd9e9,size:.08})));
+ solarCanvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;solarCanvas.setPointerCapture(e.pointerId)});solarCanvas.addEventListener('pointerup',()=>dragging=false);solarCanvas.addEventListener('pointermove',e=>{if(dragging){rotY+=(e.clientX-lastX)*.008;rotX+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY}});solarCanvas.addEventListener('wheel',e=>{solarCamera.position.z=Math.max(17,Math.min(55,solarCamera.position.z+e.deltaY*.025))},{passive:true});
+ solarCanvas.addEventListener('click',e=>{const rect=solarCanvas.getBoundingClientRect(),mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,solarCamera);const hit=ray.intersectObjects(solarObjects)[0];if(hit)selectPlanet(hit.object.userData.name)});
+ planetData.forEach(p=>{const b=document.createElement('button');b.className='btn';b.textContent=p.name;b.onclick=()=>selectPlanet(p.name);document.getElementById('planetButtons').appendChild(b)});
+ solarReady=true;animateSolar();
+}
+function animateSolar(){if(!solarReady)return;requestAnimationFrame(animateSolar);if(!solarPaused){solarObjects.forEach(o=>{o.userData.angle+=o.userData.speed;o.position.set(Math.cos(o.userData.angle)*o.userData.dist,0,Math.sin(o.userData.angle)*o.userData.dist)})}solarScene.rotation.x=rotX;solarScene.rotation.y=rotY;solarRenderer.render(solarScene,solarCamera)}
+function selectPlanet(name){const p=planetData.find(x=>x.name===name);if(!p)return;document.getElementById('planetInfo').innerHTML=`<h3>${p.name}</h3><p>${p.desc}</p><p class="muted">Educational 3D model • not to scale</p>`}
+function resetSolar(){rotX=.25;rotY=0;if(solarCamera)solarCamera.position.set(0,16,32)}
+window.addEventListener('resize',()=>{if(solarReady&&solarCanvas.clientWidth){solarCamera.aspect=solarCanvas.clientWidth/solarCanvas.clientHeight;solarCamera.updateProjectionMatrix();solarRenderer.setSize(solarCanvas.clientWidth,solarCanvas.clientHeight,false)}});
 
-let scene,camera,renderer,objects=[],running=true,selected=2,drag=false,lastX=0,lastY=0;
-let rotY=0,rotX=0;
+let apodLoaded=false;
+async function loadApod(){const box=document.getElementById('apodBox');box.innerHTML='<p class="muted">Loading NASA image…</p>';try{const r=await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY');if(!r.ok)throw Error('API response '+r.status);const d=await r.json();box.innerHTML=`<div class="grid"><div class="span-7"><img class="data-img" src="${safeUrl(d.url)}" alt="Astronomy picture"></div><div class="span-5"><div class="tag">${escapeHTML(d.date||'')}</div><h2 class="mono">${escapeHTML(d.title||'Astronomy Picture')}</h2><p>${escapeHTML(d.explanation||'')}</p><p class="small muted">Source: NASA APOD. The public demo API has request limits.</p>${d.hdurl?`<a class="btn" target="_blank" rel="noopener" href="${safeUrl(d.hdurl)}">Open image ↗</a>`:''}</div></div>`;apodLoaded=true}catch(e){box.innerHTML=`<p class="status bad">Could not load the NASA APOD feed right now (${escapeHTML(e.message)}). The public demo key has limited quota. Try again later.</p><a class="btn" target="_blank" rel="noopener" href="https://apod.nasa.gov/apod/astropix.html">Open official APOD ↗</a>`}}
+function safeUrl(u){try{const x=new URL(u);return ['https:'].includes(x.protocol)?x.href:'#'}catch{return '#'}}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-function setupSpace(){
-const el=document.getElementById("universe");
-if(!window.THREE){el.innerHTML="3D library unavailable. Check your internet connection.";return}
-scene=new THREE.Scene();
-scene.background=new THREE.Color(0x030711);
-camera=new THREE.PerspectiveCamera(60,el.clientWidth/410,.1,1000);
-camera.position.set(0,15,35);
-renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(el.clientWidth,410);
-el.appendChild(renderer.domElement);
-scene.add(new THREE.AmbientLight(0xffffff,.9));
-let light=new THREE.PointLight(0xffffff,3,150);
-scene.add(light);
-let sun=new THREE.Mesh(new THREE.SphereGeometry(2.5,32,32),new THREE.MeshBasicMaterial({color:0xffbd42}));
-scene.add(sun);
+let asteroidsLoaded=false;
+async function loadAsteroids(){const list=document.getElementById('asteroidList'),status=document.getElementById('asteroidStatus');list.innerHTML='';status.textContent='Loading NASA Near-Earth Object data…';try{const today=new Date().toISOString().slice(0,10),r=await fetch(`https://api.nasa.gov/neo/rest/v1/feed?start_date=${today}&end_date=${today}&api_key=DEMO_KEY`);if(!r.ok)throw Error('API response '+r.status);const d=await r.json(),items=d.near_earth_objects?.[today]||[];status.textContent=`${items.length} objects listed for ${today}. This is a public data feed, not a prediction of impact.`;items.slice(0,20).forEach(a=>{const approach=a.close_approach_data?.[0]||{},km=approach.miss_distance?.kilometers||'Unknown',vel=approach.relative_velocity?.kilometers_per_hour||'Unknown';const el=document.createElement('div');el.className='list-item';el.innerHTML=`<strong>${escapeHTML(a.name)}</strong><span>Estimated diameter: ${a.estimated_diameter?.meters?.estimated_diameter_min?.toFixed(1)||'?'}–${a.estimated_diameter?.meters?.estimated_diameter_max?.toFixed(1)||'?'} m</span><p class="small">Miss distance: ${Number(km).toLocaleString()} km · Relative speed: ${Number(vel).toLocaleString()} km/h</p>`;list.appendChild(el)});asteroidsLoaded=true}catch(e){status.textContent='Could not load the public asteroid feed: '+e.message+'. Try later or open the official feed.';status.className='status bad';list.innerHTML='<a class="link-card" href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL Center for Near Earth Object Studies ↗</a>'}}
 
-planets.forEach((p,i)=>{
-let mesh=new THREE.Mesh(new THREE.SphereGeometry(p.size,32,32),new THREE.MeshStandardMaterial({color:p.color,roughness:.8}));
-mesh.userData=i;scene.add(mesh);objects.push(mesh);
-let orbit=new THREE.Mesh(new THREE.RingGeometry(p.d-.025,p.d+.025,100),new THREE.MeshBasicMaterial({color:0x34435c,side:THREE.DoubleSide}));
-orbit.rotation.x=Math.PI/2;scene.add(orbit);
-if(i===5){
-let ring=new THREE.Mesh(new THREE.RingGeometry(1.9,2.8,64),new THREE.MeshBasicMaterial({color:0xcbb88c,side:THREE.DoubleSide}));
-ring.rotation.x=Math.PI/2.4;mesh.add(ring);
-}
-});
-let positions=[];
-for(let i=0;i<1800;i++)positions.push((Math.random()-.5)*180,(Math.random()-.5)*100,(Math.random()-.5)*180);
-let geo=new THREE.BufferGeometry();
-geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
-scene.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,size:.16})));
+let satLoaded=false;
+async function loadISS(){const box=document.getElementById('satStatus');box.textContent='Downloading public ISS orbital elements…';try{const r=await fetch('https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE');if(!r.ok)throw Error('CelesTrak response '+r.status);const lines=(await r.text()).trim().split(/\r?\n/);let l1=lines.find(x=>x.startsWith('1 ')),l2=lines.find(x=>x.startsWith('2 '));if(!l1||!l2)throw Error('TLE format unavailable');if(!window.satellite)throw Error('Orbital calculation library unavailable');const satrec=satellite.twoline2satrec(l1,l2),now=new Date(),pos=satellite.propagate(satrec,now),gmst=satellite.gstime(now),geo=satellite.eciToGeodetic(pos.position,gmst),lat=satellite.degreesLat(geo.latitude),lon=satellite.degreesLong(geo.longitude),alt=geo.height;box.innerHTML=`<strong>ISS estimated position</strong><p>Latitude: ${lat.toFixed(2)}°</p><p>Longitude: ${lon.toFixed(2)}°</p><p>Altitude: ${alt.toFixed(1)} km</p><p>Calculated: ${now.toUTCString()}</p><span class="status ok">Orbital elements loaded successfully.</span>`;satLoaded=true}catch(e){box.innerHTML=`<span class="status bad">Could not calculate the ISS position: ${escapeHTML(e.message)}. CelesTrak or browser access may be unavailable.</span><p class="small">Try a public tracker instead:</p><a class="link-card" target="_blank" rel="noopener" href="https://www.n2yo.com/?s=25544">N2YO ISS tracker ↗</a>`}}
 
-renderer.domElement.addEventListener("click",e=>{
-let r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2();
-v.x=((e.clientX-r.left)/r.width)*2-1;v.y=-((e.clientY-r.top)/r.height)*2+1;
-let ray=new THREE.Raycaster();ray.setFromCamera(v,camera);
-let hit=ray.intersectObjects(objects);
-if(hit.length)selectPlanet(hit[0].object.userData);
-});
-renderer.domElement.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY});
-window.addEventListener("pointerup",()=>drag=false);
-window.addEventListener("pointermove",e=>{
-if(!drag)return;
-rotY+=(e.clientX-lastX)*.005;rotX+=(e.clientY-lastY)*.003;
-lastX=e.clientX;lastY=e.clientY;
-});
-document.getElementById("planetButtons").innerHTML=planets.map((p,i)=>`<button onclick="selectPlanet(${i})">${p.name}</button>`).join("");
-animate();
-selectPlanet(2);
-}
-function selectPlanet(i){
-selected=i;let p=planets[i];
-document.getElementById("planetInfo").innerHTML=`<h3>${p.name}</h3><p>${p.info}</p>`;
-if(camera){camera.position.set(p.d+5,7,p.d+9);camera.lookAt(objects[i].position)}
-}
-function toggleMotion(){running=!running}
-function resetView(){if(camera){camera.position.set(0,15,35);camera.lookAt(0,0,0)}rotY=rotX=0}
-function animate(){
-if(!renderer)return;
-requestAnimationFrame(animate);
-if(running)objects.forEach((o,i)=>{
-let a=Date.now()*.0008/(i+1);
-o.position.set(Math.cos(a)*planets[i].d,0,Math.sin(a)*planets[i].d);
-o.rotation.y+=.008;
-});
-scene.rotation.y=rotY;scene.rotation.x=rotX;
-renderer.render(scene,camera);
-}
-window.addEventListener("resize",()=>{
-if(!renderer)return;
-let el=document.getElementById("universe");
-camera.aspect=el.clientWidth/410;camera.updateProjectionMatrix();
-renderer.setSize(el.clientWidth,410);
-});
+async function searchSpaceImages(){const q=document.getElementById('imageSearch').value.trim();if(!q)return;const out=document.getElementById('imageResults');out.innerHTML='<p class="muted">Searching NASA image library…</p>';try{const r=await fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(q)+'&media_type=image&page_size=8');if(!r.ok)throw Error('Search unavailable');const d=await r.json(),items=d.collection.items||[];out.innerHTML='';items.slice(0,8).forEach(it=>{const data=it.data?.[0]||{},img=it.links?.find(x=>x.render==='image')?.href;if(!img)return;const el=document.createElement('div');el.className='card span-3';el.innerHTML=`<img class="data-img" style="height:130px" src="${safeUrl(img)}" alt=""><h3>${escapeHTML(data.title||'NASA image')}</h3><p class="small">${escapeHTML((data.description||'').slice(0,130))}</p>`;out.appendChild(el)});if(!items.length)out.innerHTML='<p class="muted">No images found. Try another search.</p>'}catch(e){out.innerHTML='<p class="status bad">NASA image search is temporarily unavailable.</p>'}}
+function searchExoplanet(){const q=document.getElementById('exoSearch').value.trim();if(!q)return;document.getElementById('exoResult').innerHTML=`Open the NASA Exoplanet Archive search for <strong>${escapeHTML(q)}</strong>: <a target="_blank" rel="noopener" href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive ↗</a>`}
 
-async function loadAPOD(){
-try{
-let r=await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY");
-if(!r.ok)throw Error("API unavailable");
-let d=await r.json();
-document.getElementById("apodTitle").textContent=d.title||"Astronomy Picture";
-document.getElementById("apodText").textContent=d.explanation||"";
-if(d.media_type==="image"&&d.url){
-let im=document.getElementById("apodImage");im.src=d.url;im.style.display="block";
-}
-document.getElementById("apodLink").href=d.hdurl||d.url||"";
-document.getElementById("apodLink").textContent="View original image ↗";
-}catch(e){
-document.getElementById("apodTitle").textContent="Astronomy Picture unavailable";
-document.getElementById("apodText").textContent="Please try again later or visit NASA APOD.";
-document.getElementById("apodLink").href="https://apod.nasa.gov/apod/astropix.html";
-document.getElementById("apodLink").textContent="Open NASA APOD ↗";
-}
-}
-
-async function loadAsteroids(){
-let body=document.getElementById("asteroidRows");
-body.innerHTML="<tr><td colspan='4'>Loading...</td></tr>";
-try{
-let today=new Date().toISOString().slice(0,10);
-let end=new Date(Date.now()+6*86400000).toISOString().slice(0,10);
-let r=await fetch(`https://api.nasa.gov/neo/rest/v1/feed?start_date=${today}&end_date=${end}&api_key=DEMO_KEY`);
-if(!r.ok)throw Error("API unavailable");
-let d=await r.json(),items=Object.values(d.near_earth_objects||{}).flat();
-document.getElementById("asteroidCount").textContent=items.length+" objects";
-body.innerHTML=items.slice(0,35).map(a=>{
-let close=a.close_approach_data?.[0]||{};
-let diameter=a.estimated_diameter?.meters;
-let size=diameter?diameter.estimated_diameter_min.toFixed(1)+"–"+diameter.estimated_diameter_max.toFixed(1)+" m":"Unknown";
-return `<tr><td>${a.name}</td><td>${close.close_approach_date||"Unknown"}</td><td>${size}</td><td>${a.is_potentially_hazardous_asteroid?"Yes":"No"}</td></tr>`;
-}).join("")||"<tr><td colspan='4'>No objects returned.</td></tr>";
-}catch(e){
-document.getElementById("asteroidCount").textContent="Unavailable";
-body.innerHTML="<tr><td colspan='4'>Could not load the public feed. Try again later.</td></tr>";
-}
-}
-
-function changeDestination(){
-document.getElementById("sim").textContent=document.getElementById("destination").value;
-document.getElementById("simText").textContent="Ready for a simulated landing?";
-}
-function landing(){
-let sim=document.getElementById("sim");
-let text=document.getElementById("simText");
-text.textContent="Simulation started...";
-sim.textContent="🚀";
-setTimeout(()=>{sim.textContent="🛬";text.textContent="Simulated landing complete! This is an educational animation.";},1800);
-}
-
-function askSpace(){
-let q=document.getElementById("question").value.trim().toLowerCase();
-if(!q)return;
-let answer="I am still learning about that topic. Try asking about planets, Mars, Jupiter, galaxies, the Sun or black holes.";
-if(q.includes("mars"))answer="Mars is a cold desert planet. It has two small moons, Phobos and Deimos.";
-else if(q.includes("jupiter"))answer="Jupiter is the largest planet in our solar system. It is a gas giant.";
-else if(q.includes("earth"))answer="Earth is the third planet from the Sun and the only world currently known to support life.";
-else if(q.includes("sun"))answer="The Sun is a star at the center of our solar system. Its energy supports life on Earth.";
-else if(q.includes("black hole"))answer="A black hole is an astronomical object with gravity so strong that nothing, not even light, can escape from within its event horizon.";
-else if(q.includes("galaxy"))answer="A galaxy is a huge collection of stars, gas, dust and dark matter held together by gravity.";
-else if(q.includes("saturn"))answer="Saturn is a gas giant known for its extensive ring system.";
-else if(q.includes("moon"))answer="The Moon is Earth's natural satellite. It takes about a month to orbit Earth.";
-else if(q.includes("planet"))answer="Our solar system has eight recognized planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.";
-let chat=document.getElementById("chat");
-chat.innerHTML+="<br><b>You:</b> "+escapeText(q)+"<br><b>NASAX:</b> "+answer;
-chat.scrollTop=chat.scrollHeight;
-document.getElementById("question").value="";
-}
-function escapeText(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let landing='Mars';function setLanding(p){landing=p;document.getElementById('landingScene').textContent=p.toUpperCase();document.getElementById('landingText').textContent='Destination: '+p+'. Review the landing environment, then start the learning scenario.';document.getElementById('landingStatus').textContent=''}
+function runLanding(){const notes={Moon:'Low gravity, no breathable atmosphere and a dusty surface. A real mission needs carefully planned descent and landing systems.',Mars:'Thin carbon-dioxide atmosphere, dust and challenging terrain. A real mission needs heat protection and precision landing systems.',Europa:'An icy moon with a potentially interesting subsurface ocean. Landing conditions are extreme and highly uncertain.'};document.getElementById('landingStatus').textContent='Simulation complete: '+notes[landing]}
 
 const questions=[
-{q:"Which planet is the largest?",a:["Earth","Jupiter","Mars"],correct:1},
-{q:"Which planet is known as the Red Planet?",a:["Mars","Venus","Neptune"],correct:0},
-{q:"What is at the center of our solar system?",a:["Earth","The Moon","The Sun"],correct:2},
-{q:"Which planet has famous rings?",a:["Mercury","Saturn","Mars"],correct:1},
-{q:"What galaxy do we live in?",a:["Andromeda","Milky Way","Whirlpool"],correct:1}
-];
-let qi=0,score=0,answered=false;
-function showQuestion(){
-let q=questions[qi];
-document.getElementById("quizQuestion").textContent=q.q;
-document.getElementById("quizResult").textContent="";
-answered=false;
-document.getElementById("quizOptions").innerHTML=q.a.map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");
-}
-function answerQuiz(i){
-if(answered)return;answered=true;
-let correct=questions[qi].correct===i;
-if(correct)score++;
-document.getElementById("score").textContent=score;
-document.getElementById("quizResult").textContent=correct?"Correct! Great work, explorer!":"Not quite. The correct answer is "+questions[qi].a[questions[qi].correct]+".";
-}
-function nextQuestion(){qi=(qi+1)%questions.length;showQuestion()}
+{q:'Which planet is known as the Red Planet?',a:['Venus','Mars','Jupiter','Mercury'],c:1,why:'Iron-rich minerals on Mars give much of its surface a reddish color.'},
+{q:'Which is the largest planet in our Solar System?',a:['Earth','Saturn','Jupiter','Neptune'],c:2,why:'Jupiter is the largest planet by diameter and mass.'},
+{q:'What is the name of our galaxy?',a:['Andromeda','Milky Way','Sombrero','Whirlpool'],c:1,why:'Our Solar System is inside the Milky Way galaxy.'},
+{q:'What does an exoplanet orbit?',a:['A star beyond our Sun','Only Earth','A black hole always','A galaxy directly'],c:0,why:'An exoplanet is a planet outside our Solar System, usually orbiting another star.'},
+{q:'Which telescope observes the universe from space and is famous for infrared astronomy?',a:['James Webb Space Telescope','Hubble only','A radio dish on Earth','A weather balloon'],c:0,why:'The James Webb Space Telescope is designed primarily for infrared observations.'}
+];let qi=0,score=0,answered=false;
+function renderQuiz(){const q=questions[qi];document.getElementById('quizProgress').textContent=`QUESTION ${qi+1} / ${questions.length}`;document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizOptions').innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=a;b.onclick=()=>answerQuiz(i);document.getElementById('quizOptions').appendChild(b)});document.getElementById('quizFeedback').textContent='';document.getElementById('nextQuiz').disabled=true;document.getElementById('nextQuiz').textContent=qi===questions.length-1?'Finish quiz':'Next question →';document.getElementById('quizScore').textContent='Score: '+score;answered=false}
+function answerQuiz(i){if(answered)return;answered=true;const q=questions[qi],buttons=[...document.querySelectorAll('.quiz-option')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.style.borderColor='#48d7a0'});if(i===q.c){score++;document.getElementById('quizFeedback').textContent='Correct! '+q.why}else document.getElementById('quizFeedback').textContent='Not quite. '+q.why;document.getElementById('quizScore').textContent='Score: '+score;document.getElementById('nextQuiz').disabled=false}
+function nextQuestion(){if(!answered)return;if(qi<questions.length-1){qi++;renderQuiz()}else{document.getElementById('quizQuestion').textContent=`Quiz complete — you scored ${score} out of ${questions.length}!`;document.getElementById('quizOptions').innerHTML='';document.getElementById('quizFeedback').textContent='Great exploring. Restart to try again.';document.getElementById('nextQuiz').textContent='Restart quiz';document.getElementById('nextQuiz').disabled=false;document.getElementById('nextQuiz').onclick=()=>{qi=0;score=0;document.getElementById('nextQuiz').onclick=nextQuestion;renderQuiz()}}}
+renderQuiz();
 
-setupSpace();
-loadAPOD();
-loadAsteroids();
-showQuestion();
+function askExample(s){document.getElementById('askInput').value=s;askAssistant()}
+function askAssistant(){const q=document.getElementById('askInput').value.toLowerCase(),out=document.getElementById('assistantAnswer');let a='I do not have an answer in my small built-in guide yet. Try asking about a planet, star, galaxy, black hole or satellite.';if(q.includes('black hole'))a='A black hole is a region of spacetime where gravity is so strong that nothing, not even light, can escape from within its event horizon. Scientists study them by observing their effects on nearby matter and light.';else if(q.includes('star')||q.includes('sun'))a='Stars form when parts of large clouds of gas and dust collapse under gravity. As the core becomes hot and dense enough, nuclear fusion begins. Our Sun is a star.';else if(q.includes('exoplanet'))a='An exoplanet is a planet beyond our Solar System that orbits another star. Scientists find them using methods such as transits and stellar wobble.';else if(q.includes('galaxy'))a='A galaxy is a huge collection of stars, gas, dust and dark matter held together by gravity. Our Solar System is in the Milky Way.';else if(q.includes('satellite')||q.includes('iss'))a='A satellite is an object that orbits another object in space. The International Space Station is a crewed artificial satellite orbiting Earth. Public orbital data can be used to estimate its position.';else if(q.includes('mars'))a='Mars is a rocky planet with a thin atmosphere, polar ice and evidence of ancient water activity. Robotic missions explore its geology and climate.';else if(q.includes('jupiter'))a='Jupiter is the largest planet in the Solar System. It is a gas giant with many moons and powerful storms.';else if(q.includes('telescope'))a='A telescope collects light or other electromagnetic signals to study distant objects. Some educational robotic telescopes allow users to request observations, depending on access and scheduling.';out.textContent=a}
+function toggleSound(){document.getElementById('soundBtn').textContent='♫';alert('Ambient audio is not enabled in this version.');}
 </script>
 </body>
 </html>
